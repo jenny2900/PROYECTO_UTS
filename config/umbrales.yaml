@@ -1,0 +1,32 @@
+# Umbrales para etiquetar el estado de salud del motor (OE2).
+# Cada valor lleva su fuente. Se pueden cambiar sin tocar el código.
+
+limites_emisiones:
+  co_porcentaje: 3.0        # CO máximo permitido, en % de volumen
+  hc_ppm: 400               # HC máximo permitido, en partes por millón
+  fuente: >-
+    Resolución 762 de 2022, Ministerio de Ambiente y Desarrollo Sostenible (Colombia),
+    Tabla 29: límites de emisión para vehículos con motor de encendido por chispa,
+    modelos 1985–1997 (CO 3,0 % y HC 400 ppm).
+  criterio: >-
+    Se considera que una emisión está "por encima del límite" cuando es estrictamente
+    mayor al valor (CO > 3,0 o HC > 400).
+
+lambda_referencia:
+  valor: 1.0
+  fuente: >-
+    Heywood, J. B. (2018). Internal Combustion Engine Fundamentals (2.ª ed.). McGraw-Hill.
+    Lambda = 1 corresponde a la mezcla estequiométrica; lambda < 1 indica mezcla rica y
+    lambda > 1 mezcla pobre.
+
+estados:
+  optimo: "Óptimo"
+  alerta: "Alerta"
+  critico: "Crítico"
+
+reglas: >-
+  Óptimo: clase 0 (normal) y emisiones dentro del límite.
+  Alerta: clase 1, 2 o 3 y emisiones dentro del límite; también clase 0 con CO o HC por
+  encima del límite (decisión del equipo: sin falla inducida pero con emisiones fuera de norma).
+  Crítico: clase 1, 2 o 3 y CO o HC por encima del límite.
+  Clases según Vergara et al. (2023): 0 normal, 1 mezcla rica, 2 mezcla pobre, 3 bajo voltaje.
