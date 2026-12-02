@@ -21,6 +21,11 @@ def test_limpiar_quita_duplicados_y_sin_clase():
     assert len(limpio) == 2
 
 
+def test_limpiar_ignora_columnas_id():
+    df = pd.DataFrame({"registro": [0, 1, 2], "a": [1, 1, 2], "Fault": [0, 0, 1]})
+    assert len(limpiar(df, columnas_id=["registro"])) == 2
+
+
 def test_dividir_70_30_estratificado():
     df = _df_prueba(1000)
     tr, te = dividir(df, ["Fault"])

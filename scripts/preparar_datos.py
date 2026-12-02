@@ -59,7 +59,9 @@ def main():
 
     # 2) Limpieza (duplicados) y división 70/30 estratificada por falla y estado
     n_antes = len(df)
-    df = limpiar(df)
+    # Número de fila en el CSV original: permite recorrer la prueba en el orden de los ensayos
+    df.insert(0, "registro", range(len(df)))
+    df = limpiar(df, columnas_id=["registro"])
     n_duplicados = n_antes - len(df)
     entrenamiento, prueba = dividir(df, [COLUMNA_FALLA, "Estado"])
     entrenamiento.to_csv(CARPETA_PROCESADOS / "entrenamiento.csv", index=False)
@@ -221,7 +223,7 @@ estratificada de 5 pliegues sobre el conjunto de entrenamiento. Tipo de falla (4
 | Archivo | Contenido |
 |---|---|
 | `dataset_etiquetado.csv` | 55.999 registros originales + columna `Estado` |
-| `entrenamiento.csv` / `prueba.csv` | División 70/30 sin escalar (las variables originales, `Fault` y `Estado`) |
+| `entrenamiento.csv` / `prueba.csv` | División 70/30 sin escalar: `registro` (fila en el CSV original), las 14 variables, `Fault` y `Estado` |
 | `entrenamiento_smote.csv` | Entrenamiento preprocesado y balanceado con SMOTE (referencia; se regenera) |
 | `entrenamiento_smote_ruido.csv` | Igual, más el aumento con ruido (referencia; se regenera) |
 | `config_preprocesamiento.json` | Decisión sobre SMOTE y aumento que usa OE3 |

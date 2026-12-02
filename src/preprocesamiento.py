@@ -21,13 +21,16 @@ from sklearn.preprocessing import StandardScaler
 from src.config import COLUMNA_FALLA, SEMILLA
 
 
-def limpiar(df: pd.DataFrame, columna_clase: str = COLUMNA_FALLA) -> pd.DataFrame:
+def limpiar(df: pd.DataFrame, columna_clase: str = COLUMNA_FALLA,
+            columnas_id: list[str] | None = None) -> pd.DataFrame:
     """Elimina filas duplicadas exactas y filas sin clase.
 
     Se hace ANTES de dividir para que una copia del mismo registro no quede
-    a la vez en entrenamiento y en prueba.
+    a la vez en entrenamiento y en prueba. `columnas_id` (por ejemplo, el número
+    de registro original) no se tienen en cuenta al buscar duplicados.
     """
-    salida = df.drop_duplicates().dropna(subset=[columna_clase])
+    columnas_dato = [c for c in df.columns if c not in (columnas_id or [])]
+    salida = df.drop_duplicates(subset=columnas_dato).dropna(subset=[columna_clase])
     return salida.reset_index(drop=True)
 
 

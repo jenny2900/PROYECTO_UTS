@@ -1,6 +1,6 @@
 # Dataset etiquetado y preprocesado (OE2)
 
-_Generado por `scripts/preparar_datos.py` (semilla 42). Tiempo total: 40 s._
+_Generado por `scripts/preparar_datos.py` (semilla 42). Tiempo total: 42 s._
 
 ## 1. Etiquetado en 3 estados de salud
 
@@ -95,9 +95,9 @@ estratificada de 5 pliegues sobre el conjunto de entrenamiento. Tipo de falla (4
 
 | Configuración | Accuracy (media ± desv.) | F1 macro (media ± desv.) | Tiempo (s) |
 |---|---|---|---|
-| Sin balanceo | 0.7478 ± 0.0041 | 0.7558 ± 0.0040 | 8.3 |
-| SMOTE (sin aumento) | 0.7456 ± 0.0022 | 0.7543 ± 0.0022 | 10.3 |
-| SMOTE + aumento con ruido | 0.7428 ± 0.0044 | 0.7516 ± 0.0042 | 16.8 |
+| Sin balanceo | 0.7478 ± 0.0041 | 0.7558 ± 0.0040 | 7.8 |
+| SMOTE (sin aumento) | 0.7456 ± 0.0022 | 0.7543 ± 0.0022 | 10.7 |
+| SMOTE + aumento con ruido | 0.7428 ± 0.0044 | 0.7516 ± 0.0042 | 18.1 |
 
 - Mejora del F1 macro por el aumento: **-0.0027** (desviación entre pliegues con SMOTE: 0.0022).
 - **Decisión:** NO se usa el aumento con ruido en el entrenamiento final (OE3): el F1 macro bajó levemente con el aumento, así que no hay evidencia de que ayude y sí aumenta el tiempo de entrenamiento. SMOTE se mantiene, como pide la propuesta, aunque en esta comparación tampoco mejora frente a no balancear (el desbalance del dataset es moderado).
@@ -109,7 +109,7 @@ estratificada de 5 pliegues sobre el conjunto de entrenamiento. Tipo de falla (4
 | Archivo | Contenido |
 |---|---|
 | `dataset_etiquetado.csv` | 55.999 registros originales + columna `Estado` |
-| `entrenamiento.csv` / `prueba.csv` | División 70/30 sin escalar (las variables originales, `Fault` y `Estado`) |
+| `entrenamiento.csv` / `prueba.csv` | División 70/30 sin escalar: `registro` (fila en el CSV original), las 14 variables, `Fault` y `Estado` |
 | `entrenamiento_smote.csv` | Entrenamiento preprocesado y balanceado con SMOTE (referencia; se regenera) |
 | `entrenamiento_smote_ruido.csv` | Igual, más el aumento con ruido (referencia; se regenera) |
 | `config_preprocesamiento.json` | Decisión sobre SMOTE y aumento que usa OE3 |
