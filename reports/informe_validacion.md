@@ -153,7 +153,47 @@ Para completarlo, el equipo debe:
 | Red neuronal feed-forward | _pendiente_ | _pendiente_ | MLP: accuracy 0,7485 · F1 macro 0,7230 |
 | — | — | — | XGBoost: accuracy 0,7465 · F1 macro 0,7551 |
 
-## 7. Usabilidad (pendiente)
+## 7. Dashboard (OE4): diseño de la interfaz y verificación
+
+El dashboard (`app/dashboard.py`) se rediseñó con un estilo oscuro de relieve suave ("dark
+neumorphism"). El cambio es **solo visual**: el modelo, la regla de los 3 estados, las predicciones
+y las recomendaciones no cambiaron, así que las métricas de las secciones 2 a 6 siguen siendo válidas.
+
+**Decisiones de diseño relacionadas con la validación:**
+
+- **Accesibilidad del estado:** cada estado se comunica con **color + ícono + texto**, no solo con
+  color: Óptimo en verde con un círculo con ✓, Alerta en ámbar con un triángulo con ! y Crítico en
+  rojo con un octágono con ×. El azul neón del diseño es solo decorativo y nunca indica un estado.
+- **Contraste** sobre el fondo `#1e2129` (fórmula de luminancia relativa de WCAG 2.x; el mínimo
+  recomendado para texto es 4,5:1):
+
+| Elemento | Color | Contraste |
+|---|---|---|
+| Estado Óptimo | `#4ade80` | 9,24:1 |
+| Estado Alerta | `#fbbf24` | 9,64:1 |
+| Estado Crítico | `#f87171` | 5,82:1 |
+| Etiquetas pequeñas (gris) | `#8a92a3` | 5,15:1 |
+| Texto principal | `#d6dae3` | 11,49:1 |
+
+- **Avisos visibles:** se mantienen el aviso "Las alertas son información de apoyo y no reemplazan
+  una revisión técnica especializada" y la nota que aclara que el "histórico" es una secuencia de
+  registros del conjunto de prueba (el dataset no es una serie de tiempo).
+
+**Verificación técnica realizada (Playwright, navegador Chromium):**
+
+- Tarjeta de estado revisada en los **3 estados**, moviendo el deslizador a los registros 1
+  (Óptimo), 46 (Alerta) y 227 (Crítico) de la secuencia simulada, en **escritorio (1280 px)** y
+  **celular (390 px)**. En los 3 casos aparecen el ícono, el texto y el color esperados. El registro 46
+  es Alerta con falla "Normal": es el caso de motor normal con CO o HC por encima del límite.
+- Sin desplazamiento horizontal en ninguno de los dos anchos.
+- Pruebas automáticas (`pytest`): 33 pruebas en verde.
+- Figuras: `figures/oe4_dashboard_escritorio.png`, `figures/oe4_dashboard_movil_formulario.png` y
+  `figures/oe4_dashboard_estados.png`.
+
+Esta verificación es **técnica** (que la interfaz se vea y funcione como se diseñó). No reemplaza la
+evaluación con usuarios de la sección 8.
+
+## 8. Usabilidad (pendiente)
 
 La evaluación de usabilidad todavía no se ha aplicado.
 
@@ -168,7 +208,7 @@ La evaluación de usabilidad todavía no se ha aplicado.
 |---|---|---|---|---|---|
 | _pendiente_ | _pendiente_ | _pendiente_ | _pendiente_ | _pendiente_ | _pendiente_ |
 
-## 8. Limitaciones
+## 9. Limitaciones
 
 1. Datos de **laboratorio** (un motor C14NE en banco de pruebas, según el repositorio del dataset),
    no de vehículos circulando.
@@ -178,3 +218,5 @@ La evaluación de usabilidad todavía no se ha aplicado.
 4. El límite normativo usado es el de los vehículos modelo 1985–1997; para otros modelos habría que
    cambiar los valores en `config/umbrales.yaml`.
 5. Los baselines del artículo y la evaluación SUS están pendientes.
+6. La tipografía Poppins del dashboard se descarga de Google Fonts; sin internet, el navegador usa
+   una fuente de reemplazo (la interfaz sigue funcionando, pero se ve distinta a las capturas).
