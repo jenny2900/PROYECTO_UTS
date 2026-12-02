@@ -53,7 +53,7 @@ ETIQUETAS = {
 # ---------------------------------------------------------------------------
 FONDO = "#1e2129"     # fondo uniforme: las tarjetas usan este mismo color
 TEXTO = "#d6dae3"     # texto principal
-GRIS = "#7d8597"      # etiquetas pequeñas
+GRIS = "#8a92a3"      # etiquetas pequeñas (contraste 5,15:1 con el fondo)
 NEON = "#00d4ff"      # acento azul neón: SOLO decorativo, nunca indica un estado
 RELIEVE = "8px 8px 18px #121419, -6px -6px 16px #2a2e39"                  # elemento en relieve
 HUNDIDO = "inset 4px 4px 8px #14161c, inset -4px -4px 8px #282c36"        # elemento hundido
