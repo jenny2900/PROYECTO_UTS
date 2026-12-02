@@ -1,0 +1,15 @@
+# Entornos virtuales y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Archivos del sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Versiones balanceadas de referencia (se regeneran con scripts/preparar_datos.py)
+data/processed/entrenamiento_smote*.csv

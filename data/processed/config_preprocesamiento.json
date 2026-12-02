@@ -1,0 +1,10 @@
+{
+  "usar_smote": true,
+  "usar_aumento": false,
+  "aumento": {
+    "proporcion": 0.5,
+    "sigma": 0.02
+  },
+  "mejora_f1_macro_por_aumento": -0.00267,
+  "desviacion_f1_smote": 0.00217
+}

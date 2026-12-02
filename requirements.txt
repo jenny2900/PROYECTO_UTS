@@ -1,0 +1,22 @@
+# Versiones fijas, probadas con Python 3.11
+# Datos y cálculo
+pandas==3.1.2
+numpy==2.4.6
+PyYAML==6.0.4
+joblib==1.6.0
+# Aprendizaje automático
+scikit-learn==1.9.1
+xgboost==3.2.0
+imbalanced-learn==0.14.2
+# Gráficas
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.2.0
+# Dashboard
+streamlit==1.68.0
+# Notebooks (exploración)
+jupyter==1.1.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+# Pruebas
+pytest==9.2.0

@@ -1,0 +1,939 @@
+{
+  "mejor_modelo": "XGBoost",
+  "regla_seleccion": "Mayor F1 macro en CV; si la diferencia es < 0.005, gana la menor latencia.",
+  "usar_aumento": false,
+  "tiempo_total_s": 511.2,
+  "latencia_sistema_ms": 4.529,
+  "meta": {
+    "accuracy": 0.85,
+    "precision_macro": 0.85,
+    "f1_macro": 0.8,
+    "latencia_ms": 100.0
+  },
+  "cumple_meta_sistema3": {
+    "accuracy": true,
+    "precision_macro": true,
+    "f1_macro": true,
+    "latencia_ms": true
+  },
+  "modelos": {
+    "Random Forest": {
+      "mejores_parametros": {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "n_estimators": 100
+      },
+      "cv": {
+        "accuracy": 0.7462113946229085,
+        "precision_macro": 0.755710602181934,
+        "recall_macro": 0.7556853741496599,
+        "f1_macro": 0.7548121486194697
+      },
+      "cv_desv_f1": 0.0036418734788989386,
+      "tiempo_s": 147.0792577266693,
+      "filas_entrenamiento": 39198,
+      "latencia_ms": 6.233387500060417,
+      "prueba4": {
+        "accuracy": 0.7453571428571428,
+        "precision_macro": 0.7549638478405583,
+        "recall_macro": 0.7549285714285714,
+        "f1_macro": 0.7539412010268376
+      },
+      "prueba4_por_clase": {
+        "Normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 4800.0
+        },
+        "Mezcla rica": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 3300.0
+        },
+        "Mezcla pobre": {
+          "precision": 0.5281,
+          "recall": 0.464,
+          "f1": 0.494,
+          "soporte": 4500.0
+        },
+        "Bajo voltaje": {
+          "precision": 0.4918,
+          "recall": 0.5557,
+          "f1": 0.5218,
+          "soporte": 4200.0
+        }
+      },
+      "prueba4_matriz": [
+        [
+          4800,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3300,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2088,
+          2412
+        ],
+        [
+          0,
+          0,
+          1866,
+          2334
+        ]
+      ],
+      "sistema3": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0
+      },
+      "sistema3_por_clase": {
+        "Óptimo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 3664.0
+        },
+        "Alerta": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 11336.0
+        },
+        "Crítico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 1800.0
+        }
+      },
+      "sistema3_matriz": [
+        [
+          3664,
+          0,
+          0
+        ],
+        [
+          0,
+          11336,
+          0
+        ],
+        [
+          0,
+          0,
+          1800
+        ]
+      ],
+      "segmentos4": {
+        "accuracy": 0.25052680452873316,
+        "precision_macro": 0.2946205224910683,
+        "recall_macro": 0.2488538009345855,
+        "f1_macro": 0.2687749279107128
+      },
+      "segmentos4_por_clase": {
+        "Normal": {
+          "precision": 0.718,
+          "recall": 0.5602,
+          "f1": 0.6294,
+          "soporte": 16000.0
+        },
+        "Mezcla rica": {
+          "precision": 0.3891,
+          "recall": 0.3476,
+          "f1": 0.3672,
+          "soporte": 10998.0
+        },
+        "Mezcla pobre": {
+          "precision": 0.0155,
+          "recall": 0.0163,
+          "f1": 0.0159,
+          "soporte": 15000.0
+        },
+        "Bajo voltaje": {
+          "precision": 0.0559,
+          "recall": 0.0713,
+          "f1": 0.0627,
+          "soporte": 14000.0
+        }
+      },
+      "segmentos4_matriz": [
+        [
+          8963,
+          5993,
+          935,
+          109
+        ],
+        [
+          3520,
+          3823,
+          1672,
+          1983
+        ],
+        [
+          0,
+          3,
+          245,
+          14752
+        ],
+        [
+          0,
+          7,
+          12995,
+          998
+        ]
+      ],
+      "segmentos3": {
+        "accuracy": 0.8114754098360656,
+        "precision_macro": 0.7643222836736773,
+        "recall_macro": 0.7892450349098264,
+        "f1_macro": 0.7716914798237512
+      },
+      "segmentos3_por_clase": {
+        "Óptimo": {
+          "precision": 0.7056,
+          "recall": 0.5876,
+          "f1": 0.6412,
+          "soporte": 12213.0
+        },
+        "Alerta": {
+          "precision": 0.855,
+          "recall": 0.8678,
+          "f1": 0.8613,
+          "soporte": 37785.0
+        },
+        "Crítico": {
+          "precision": 0.7324,
+          "recall": 0.9123,
+          "f1": 0.8125,
+          "soporte": 6000.0
+        }
+      },
+      "segmentos3_matriz": [
+        [
+          7176,
+          5037,
+          0
+        ],
+        [
+          2994,
+          32791,
+          2000
+        ],
+        [
+          0,
+          526,
+          5474
+        ]
+      ]
+    },
+    "XGBoost": {
+      "mejores_parametros": {
+        "learning_rate": 0.05,
+        "max_depth": 8,
+        "n_estimators": 500
+      },
+      "cv": {
+        "accuracy": 0.7479208028408454,
+        "precision_macro": 0.7571941137820325,
+        "recall_macro": 0.7571505470853058,
+        "f1_macro": 0.7565885722858678
+      },
+      "cv_desv_f1": 0.0012304164999569836,
+      "tiempo_s": 62.67927885055542,
+      "filas_entrenamiento": 39198,
+      "latencia_ms": 3.0295775000013236,
+      "prueba4": {
+        "accuracy": 0.7464880952380952,
+        "precision_macro": 0.7559645123519105,
+        "recall_macro": 0.7559479166666666,
+        "f1_macro": 0.7550861939081452
+      },
+      "prueba4_por_clase": {
+        "Normal": {
+          "precision": 1.0,
+          "recall": 0.9998,
+          "f1": 0.9999,
+          "soporte": 4800.0
+        },
+        "Mezcla rica": {
+          "precision": 0.9997,
+          "recall": 1.0,
+          "f1": 0.9998,
+          "soporte": 3300.0
+        },
+        "Mezcla pobre": {
+          "precision": 0.5304,
+          "recall": 0.4707,
+          "f1": 0.4988,
+          "soporte": 4500.0
+        },
+        "Bajo voltaje": {
+          "precision": 0.4937,
+          "recall": 0.5533,
+          "f1": 0.5218,
+          "soporte": 4200.0
+        }
+      },
+      "prueba4_matriz": [
+        [
+          4799,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3300,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2118,
+          2382
+        ],
+        [
+          0,
+          1,
+          1875,
+          2324
+        ]
+      ],
+      "sistema3": {
+        "accuracy": 0.9999404761904762,
+        "precision_macro": 0.9999705977477875,
+        "recall_macro": 0.9999090247452692,
+        "f1_macro": 0.9999398043899106
+      },
+      "sistema3_por_clase": {
+        "Óptimo": {
+          "precision": 1.0,
+          "recall": 0.9997,
+          "f1": 0.9999,
+          "soporte": 3664.0
+        },
+        "Alerta": {
+          "precision": 0.9999,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 11336.0
+        },
+        "Crítico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 1800.0
+        }
+      },
+      "sistema3_matriz": [
+        [
+          3663,
+          1,
+          0
+        ],
+        [
+          0,
+          11336,
+          0
+        ],
+        [
+          0,
+          0,
+          1800
+        ]
+      ],
+      "segmentos4": {
+        "accuracy": 0.2406157362762956,
+        "precision_macro": 0.3645603668534981,
+        "recall_macro": 0.25342015756111497,
+        "f1_macro": 0.29095683262526906
+      },
+      "segmentos4_por_clase": {
+        "Normal": {
+          "precision": 0.8136,
+          "recall": 0.4035,
+          "f1": 0.5395,
+          "soporte": 16000.0
+        },
+        "Mezcla rica": {
+          "precision": 0.5742,
+          "recall": 0.5173,
+          "f1": 0.5443,
+          "soporte": 10998.0
+        },
+        "Mezcla pobre": {
+          "precision": 0.0217,
+          "recall": 0.0283,
+          "f1": 0.0246,
+          "soporte": 15000.0
+        },
+        "Bajo voltaje": {
+          "precision": 0.0487,
+          "recall": 0.0646,
+          "f1": 0.0555,
+          "soporte": 14000.0
+        }
+      },
+      "segmentos4_matriz": [
+        [
+          6456,
+          4071,
+          3986,
+          1487
+        ],
+        [
+          1479,
+          5689,
+          2093,
+          1737
+        ],
+        [
+          0,
+          140,
+          425,
+          14435
+        ],
+        [
+          0,
+          7,
+          13089,
+          904
+        ]
+      ],
+      "segmentos3": {
+        "accuracy": 0.803153684060145,
+        "precision_macro": 0.7690899879312257,
+        "recall_macro": 0.772672929584607,
+        "f1_macro": 0.7447974712916497
+      },
+      "segmentos3_por_clase": {
+        "Óptimo": {
+          "precision": 0.8156,
+          "recall": 0.4642,
+          "f1": 0.5916,
+          "soporte": 12213.0
+        },
+        "Alerta": {
+          "precision": 0.8325,
+          "recall": 0.8867,
+          "f1": 0.8587,
+          "soporte": 37785.0
+        },
+        "Crítico": {
+          "precision": 0.6592,
+          "recall": 0.9672,
+          "f1": 0.784,
+          "soporte": 6000.0
+        }
+      },
+      "segmentos3_matriz": [
+        [
+          5669,
+          6544,
+          0
+        ],
+        [
+          1282,
+          33503,
+          3000
+        ],
+        [
+          0,
+          197,
+          5803
+        ]
+      ]
+    },
+    "SVM": {
+      "mejores_parametros": {
+        "C": 100,
+        "gamma": 0.1
+      },
+      "cv": {
+        "accuracy": 0.7470023801713568,
+        "precision_macro": 0.764064114384403,
+        "recall_macro": 0.7602362399505258,
+        "f1_macro": 0.740345932060476
+      },
+      "cv_desv_f1": 0.0013400373292288678,
+      "tiempo_s": 158.81386828422546,
+      "filas_entrenamiento": 39198,
+      "latencia_ms": 2.0590889999994033,
+      "prueba4": {
+        "accuracy": 0.7492857142857143,
+        "precision_macro": 0.7742489954524674,
+        "recall_macro": 0.7636507936507937,
+        "f1_macro": 0.7315350529750198
+      },
+      "prueba4_por_clase": {
+        "Normal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 4800.0
+        },
+        "Mezcla rica": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 3300.0
+        },
+        "Mezcla pobre": {
+          "precision": 0.5978,
+          "recall": 0.1956,
+          "f1": 0.2947,
+          "soporte": 4500.0
+        },
+        "Bajo voltaje": {
+          "precision": 0.4992,
+          "recall": 0.859,
+          "f1": 0.6314,
+          "soporte": 4200.0
+        }
+      },
+      "prueba4_matriz": [
+        [
+          4800,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3300,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          880,
+          3620
+        ],
+        [
+          0,
+          0,
+          592,
+          3608
+        ]
+      ],
+      "sistema3": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "f1_macro": 1.0
+      },
+      "sistema3_por_clase": {
+        "Óptimo": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 3664.0
+        },
+        "Alerta": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 11336.0
+        },
+        "Crítico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 1800.0
+        }
+      },
+      "sistema3_matriz": [
+        [
+          3664,
+          0,
+          0
+        ],
+        [
+          0,
+          11336,
+          0
+        ],
+        [
+          0,
+          0,
+          1800
+        ]
+      ],
+      "segmentos4": {
+        "accuracy": 0.28751026822386516,
+        "precision_macro": 0.41126744727792686,
+        "recall_macro": 0.3155134758267737,
+        "f1_macro": 0.3281306937078975
+      },
+      "segmentos4_por_clase": {
+        "Normal": {
+          "precision": 0.9933,
+          "recall": 0.4,
+          "f1": 0.5703,
+          "soporte": 16000.0
+        },
+        "Mezcla rica": {
+          "precision": 0.5924,
+          "recall": 0.7893,
+          "f1": 0.6769,
+          "soporte": 10998.0
+        },
+        "Mezcla pobre": {
+          "precision": 0.0007,
+          "recall": 0.0008,
+          "f1": 0.0007,
+          "soporte": 15000.0
+        },
+        "Bajo voltaje": {
+          "precision": 0.0586,
+          "recall": 0.0719,
+          "f1": 0.0646,
+          "soporte": 14000.0
+        }
+      },
+      "segmentos4_matriz": [
+        [
+          6400,
+          4968,
+          3646,
+          986
+        ],
+        [
+          43,
+          8681,
+          1077,
+          1197
+        ],
+        [
+          0,
+          1002,
+          12,
+          13986
+        ],
+        [
+          0,
+          2,
+          12991,
+          1007
+        ]
+      ],
+      "segmentos3": {
+        "accuracy": 0.8277974213364763,
+        "precision_macro": 0.8435376727935173,
+        "recall_macro": 0.7835106405597326,
+        "f1_macro": 0.7652545265322935
+      },
+      "segmentos3_por_clase": {
+        "Óptimo": {
+          "precision": 0.9934,
+          "recall": 0.4193,
+          "f1": 0.5897,
+          "soporte": 12213.0
+        },
+        "Alerta": {
+          "precision": 0.8323,
+          "recall": 0.9327,
+          "f1": 0.8797,
+          "soporte": 37785.0
+        },
+        "Crítico": {
+          "precision": 0.7049,
+          "recall": 0.9985,
+          "f1": 0.8264,
+          "soporte": 6000.0
+        }
+      },
+      "segmentos3_matriz": [
+        [
+          5121,
+          7092,
+          0
+        ],
+        [
+          34,
+          35243,
+          2508
+        ],
+        [
+          0,
+          9,
+          5991
+        ]
+      ]
+    },
+    "MLP": {
+      "mejores_parametros": {
+        "alpha": 0.0001,
+        "hidden_layer_sizes": [
+          128,
+          64
+        ]
+      },
+      "cv": {
+        "accuracy": 0.7484820143135708,
+        "precision_macro": 0.7678919293985675,
+        "recall_macro": 0.7610806628162519,
+        "f1_macro": 0.742347149406223
+      },
+      "cv_desv_f1": 0.012604330719591692,
+      "tiempo_s": 22.453111171722412,
+      "filas_entrenamiento": 39198,
+      "latencia_ms": 1.319127499982642,
+      "prueba4": {
+        "accuracy": 0.7485119047619048,
+        "precision_macro": 0.7798928975497333,
+        "recall_macro": 0.7634825487012988,
+        "f1_macro": 0.7229959504752824
+      },
+      "prueba4_por_clase": {
+        "Normal": {
+          "precision": 0.9996,
+          "recall": 0.9998,
+          "f1": 0.9997,
+          "soporte": 4800.0
+        },
+        "Mezcla rica": {
+          "precision": 0.9961,
+          "recall": 0.9991,
+          "f1": 0.9976,
+          "soporte": 3300.0
+        },
+        "Mezcla pobre": {
+          "precision": 0.6251,
+          "recall": 0.1593,
+          "f1": 0.2539,
+          "soporte": 4500.0
+        },
+        "Bajo voltaje": {
+          "precision": 0.4988,
+          "recall": 0.8957,
+          "f1": 0.6408,
+          "soporte": 4200.0
+        }
+      },
+      "prueba4_matriz": [
+        [
+          4799,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          3297,
+          1,
+          2
+        ],
+        [
+          1,
+          4,
+          717,
+          3778
+        ],
+        [
+          1,
+          9,
+          428,
+          3762
+        ]
+      ],
+      "sistema3": {
+        "accuracy": 0.9998214285714285,
+        "precision_macro": 0.9997886916958886,
+        "recall_macro": 0.999850215053432,
+        "f1_macro": 0.9998194465230664
+      },
+      "sistema3_por_clase": {
+        "Óptimo": {
+          "precision": 0.9995,
+          "recall": 0.9997,
+          "f1": 0.9996,
+          "soporte": 3664.0
+        },
+        "Alerta": {
+          "precision": 0.9999,
+          "recall": 0.9998,
+          "f1": 0.9999,
+          "soporte": 11336.0
+        },
+        "Crítico": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "soporte": 1800.0
+        }
+      },
+      "sistema3_matriz": [
+        [
+          3663,
+          1,
+          0
+        ],
+        [
+          2,
+          11334,
+          0
+        ],
+        [
+          0,
+          0,
+          1800
+        ]
+      ],
+      "segmentos4": {
+        "accuracy": 0.1766134504803743,
+        "precision_macro": 0.22448996264988452,
+        "recall_macro": 0.18357668894344426,
+        "f1_macro": 0.19890263096726485
+      },
+      "segmentos4_por_clase": {
+        "Normal": {
+          "precision": 0.5341,
+          "recall": 0.3468,
+          "f1": 0.4205,
+          "soporte": 16000.0
+        },
+        "Mezcla rica": {
+          "precision": 0.3438,
+          "recall": 0.3622,
+          "f1": 0.3527,
+          "soporte": 10998.0
+        },
+        "Mezcla pobre": {
+          "precision": 0.0033,
+          "recall": 0.0034,
+          "f1": 0.0033,
+          "soporte": 15000.0
+        },
+        "Bajo voltaje": {
+          "precision": 0.0168,
+          "recall": 0.022,
+          "f1": 0.019,
+          "soporte": 14000.0
+        }
+      },
+      "segmentos4_matriz": [
+        [
+          5548,
+          5459,
+          2548,
+          2445
+        ],
+        [
+          4837,
+          3983,
+          36,
+          2142
+        ],
+        [
+          0,
+          1474,
+          51,
+          13475
+        ],
+        [
+          2,
+          669,
+          13021,
+          308
+        ]
+      ],
+      "segmentos3": {
+        "accuracy": 0.7269366763098682,
+        "precision_macro": 0.653071666530772,
+        "recall_macro": 0.6676927413937435,
+        "f1_macro": 0.650534538806017
+      },
+      "segmentos3_por_clase": {
+        "Óptimo": {
+          "precision": 0.6135,
+          "recall": 0.4346,
+          "f1": 0.5088,
+          "soporte": 12213.0
+        },
+        "Alerta": {
+          "precision": 0.7862,
+          "recall": 0.8176,
+          "f1": 0.8016,
+          "soporte": 37785.0
+        },
+        "Crítico": {
+          "precision": 0.5595,
+          "recall": 0.7508,
+          "f1": 0.6412,
+          "soporte": 6000.0
+        }
+      },
+      "segmentos3_matriz": [
+        [
+          5308,
+          6905,
+          0
+        ],
+        [
+          3344,
+          30894,
+          3547
+        ],
+        [
+          0,
+          1495,
+          4505
+        ]
+      ]
+    }
+  },
+  "errores_4_clases": [
+    {
+      "real": "Mezcla pobre",
+      "predicho": "Bajo voltaje",
+      "registros": 2382,
+      "% de la clase real": 52.93
+    },
+    {
+      "real": "Bajo voltaje",
+      "predicho": "Mezcla pobre",
+      "registros": 1875,
+      "% de la clase real": 44.64
+    },
+    {
+      "real": "Normal",
+      "predicho": "Bajo voltaje",
+      "registros": 1,
+      "% de la clase real": 0.02
+    },
+    {
+      "real": "Bajo voltaje",
+      "predicho": "Mezcla rica",
+      "registros": 1,
+      "% de la clase real": 0.02
+    }
+  ],
+  "errores_3_estados": [
+    {
+      "real": "Óptimo",
+      "predicho": "Alerta",
+      "registros": 1,
+      "% de la clase real": 0.03
+    }
+  ],
+  "diagnostico_errores": {
+    "errores_4_clases": 4259,
+    "errores_4_clases_sin_efecto_en_estado": 4258,
+    "errores_estado": 1,
+    "errores_estado_por_confundir_normal_y_falla": 1,
+    "registros_prueba": 16800
+  }
+}
