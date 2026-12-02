@@ -29,8 +29,8 @@ AVISO = "Las alertas son información de apoyo y no reemplazan una revisión té
 ETIQUETAS = {
     "MAP": "MAP (presión del múltiple)",
     "TPS": "TPS (posición de la mariposa)",
-    "Force": "Fuerza",
-    "Power": "Potencia",
+    "Force": "Fuerza (N)",
+    "Power": "Potencia (kW)",
     "RPM": "RPM (revoluciones por minuto)",
     "Consumption L/H": "Consumo (L/h)",
     "Consumption L/100KM": "Consumo (L/100 km)",
