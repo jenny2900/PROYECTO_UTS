@@ -76,3 +76,12 @@ jupyter y nbconvert (más matplotlib/seaborn para figuras estáticas). **Sin Opt
 - `README.md` con instalación paso a paso en Windows + VS Code; `requirements.txt` con versiones fijas.
 - Pruebas pytest: exploración, preprocesamiento, etiquetado, predicción y SUS.
 - Al final: push a la rama de trabajo y Pull Request hacia `main`.
+
+## Estado actual (prototipo entregado)
+- Modelo elegido: XGBoost. Sistema en 3 estados (protocolo 70/30): accuracy 0,9999, precision
+  macro 1,0000, F1 macro 0,9999, latencia 4,53 ms. En 4 clases: accuracy 0,7465, F1 macro 0,7551.
+- Hallazgo clave: mezcla pobre y bajo voltaje son casi idénticas en el dataset, y la división
+  aleatoria comparte segmentos de 1.000 registros. Con validación por segmentos, el sistema en
+  3 estados baja a accuracy 0,80 / F1 macro 0,74. Ver `reports/informe_validacion.md`, sección 5.
+- Pendientes: métricas de los baselines del artículo (no hubo acceso al texto) y aplicación de la
+  encuesta SUS.
