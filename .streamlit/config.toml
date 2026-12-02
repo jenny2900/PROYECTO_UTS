@@ -1,0 +1,9 @@
+# Tema base del dashboard (estilo "dark neumorphism").
+# Los detalles de relieve, sombras y tipografía Poppins se agregan con CSS en app/dashboard.py.
+[theme]
+base = "dark"
+backgroundColor = "#1e2129"
+secondaryBackgroundColor = "#1e2129"
+textColor = "#d6dae3"
+primaryColor = "#00d4ff"
+font = "sans serif"

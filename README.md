@@ -103,6 +103,24 @@ El repositorio ya incluye los resultados de los pasos 1 a 3 (`data/processed/`, 
 
 Para detener el dashboard, presione `Ctrl+C` en la terminal.
 
+### Vista del dashboard
+
+El dashboard usa un estilo oscuro de relieve suave ("dark neumorphism"). El estado del motor se
+indica con **color, ícono y texto**: verde (Óptimo), ámbar (Alerta) y rojo (Crítico). El azul
+neón es solo decorativo y nunca indica un estado.
+
+**Tarjeta de estado en los 3 casos** (registros 1, 46 y 227 de la secuencia simulada):
+
+<img src="reports/figures/oe4_dashboard_estados.png" alt="Tarjeta de estado del motor en Óptimo, Alerta y Crítico" width="600">
+
+**Escritorio – monitoreo simulado:**
+
+<img src="reports/figures/oe4_dashboard_escritorio.png" alt="Dashboard en escritorio: aviso, estado, métricas, recomendación y gráficas" width="700">
+
+**Celular – formulario y recomendación:**
+
+<img src="reports/figures/oe4_dashboard_movil_formulario.png" alt="Dashboard en celular: formulario de sensores, estado y recomendación" width="300">
+
 ### Calcular el puntaje SUS
 
 1. Copie `docs/respuestas_SUS_plantilla.csv` como `docs/respuestas_SUS.csv` y llene una fila por
