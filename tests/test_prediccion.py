@@ -75,6 +75,8 @@ def test_recomendaciones_para_todas_las_combinaciones():
             rec = generar_recomendacion(resultado, UMBRALES)
             assert rec["resumen"] and rec["acciones"]
             assert "3.5" in rec["detalle_emisiones"] or "3.50" in rec["detalle_emisiones"]
+            # Mezcla pobre y bajo voltaje llevan la advertencia de confusión
+            assert bool(rec["nota"]) == (falla in (2, 3))
 
 
 @pytest.mark.skipif(not RUTA_MODELO.exists(), reason="Primero ejecute scripts/entrenar.py")

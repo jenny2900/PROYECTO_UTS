@@ -106,6 +106,8 @@ def mostrar_recomendacion(resultado: dict, umbrales: dict) -> None:
     st.markdown(f"#### 💬 Recomendación: {rec['titulo']}")
     st.write(rec["resumen"])
     st.write(rec["detalle_emisiones"])
+    if rec["nota"]:
+        st.caption(f"ℹ️ {rec['nota']}")
     col1, col2 = st.columns(2)
     if rec["causas"]:
         with col1:

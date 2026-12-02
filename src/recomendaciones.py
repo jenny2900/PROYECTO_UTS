@@ -118,8 +118,17 @@ def generar_recomendacion(resultado: dict, umbrales: dict) -> dict:
         resumen = f"{plantilla['descripcion']} {PLANTILLAS_SEVERIDAD[estado]}"
         acciones = plantilla["acciones"]
 
+    # Limitación conocida del modelo (ver reports/informe_validacion.md): con estos sensores,
+    # mezcla pobre y bajo voltaje producen lecturas casi idénticas y se confunden entre sí.
+    nota = ""
+    if falla in (2, 3):
+        otra = PLANTILLAS_FALLA[3 if falla == 2 else 2]["titulo"].lower()
+        nota = (f"Nota: el sistema no distingue de forma confiable este caso de una {otra}; "
+                "conviene revisar ambas posibles causas.")
+
     return {
         "titulo": plantilla["titulo"],
+        "nota": nota,
         "resumen": resumen,
         "causas": plantilla["causas"],
         "acciones": acciones,
