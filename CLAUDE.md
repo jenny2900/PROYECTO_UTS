@@ -67,7 +67,8 @@ jupyter y nbconvert (más matplotlib/seaborn para figuras estáticas). **Sin Opt
   Recomendación en tarjeta con ícono circular hundido. Sin emoji en la interfaz.
 - Gráficas plotly con fondo transparente y línea neón; límites CO/HC en rojo; la etiqueta
   "Lambda = 1 (ideal)" va fuera del área de datos (arriba a la derecha).
-- Capturas: `reports/figures/oe4_dashboard_escritorio.png` (1280 px) y
+- Capturas (se muestran en el README): `reports/figures/oe4_dashboard_escritorio.png` (1280 px),
+  `oe4_dashboard_estados.png` (3 estados) y
   `oe4_dashboard_movil_formulario.png` (390 px), generadas con Playwright. Verificado en los
   3 estados (registros 1, 46 y 227 de la secuencia) en escritorio y celular.
 
