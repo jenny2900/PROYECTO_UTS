@@ -97,3 +97,4 @@ Pendiente de aplicar la encuesta SUS (`docs/encuesta_SUS.md`; meta ≥ 70).
 | 10 | `oe3_validacion_por_segmentos.png` | Matrices de confusión con segmentos no vistos | OE3 |
 | 11 | `oe4_dashboard_escritorio.png` | Dashboard: monitoreo simulado (escritorio) | OE4 |
 | 12 | `oe4_dashboard_movil_formulario.png` | Dashboard: formulario y recomendación (celular) | OE4 |
+| 13 | `oe4_dashboard_estados.png` | Dashboard: tarjeta de estado en Óptimo, Alerta y Crítico | OE4 |
