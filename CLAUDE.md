@@ -49,6 +49,28 @@ jupyter y nbconvert (más matplotlib/seaborn para figuras estáticas). **Sin Opt
   recomendaciones por plantilla; diseño responsive; aviso: "Las alertas son información de apoyo
   y no reemplazan una revisión técnica especializada".
 
+## Diseño visual del dashboard (dark neumorphism)
+- Tema base en `.streamlit/config.toml`; el resto con CSS en `aplicar_estilos()` de `app/dashboard.py`
+  (constantes `FONDO`, `TEXTO`, `GRIS`, `NEON`, `RELIEVE`, `HUNDIDO`). Los cambios de diseño
+  **no tocan** la lógica, el modelo, las predicciones ni las recomendaciones.
+- Fondo uniforme `#1e2129`; las tarjetas usan el mismo color y se distinguen por relieve
+  (`8px 8px 18px #121419, -6px -6px 16px #2a2e39`, bordes de 20–24 px). Hundidos
+  (`inset 4px 4px 8px #14161c, inset -4px -4px 8px #282c36`): aviso, nota, deslizador, gráficas,
+  pestañas y campos. Pestañas tipo pastilla: la activa en relieve con texto neón.
+- Tipografía Poppins (títulos 500, texto 300, números de métricas 26 px peso 300).
+  Etiquetas pequeñas en gris `#8a92a3` (contraste 5,15:1 con el fondo).
+- Acento azul neón `#00d4ff` con brillo: **solo decorativo, nunca indica un estado**.
+- Estado = **color + ícono SVG + texto**: Óptimo `#4ade80` (círculo con ✓), Alerta `#fbbf24`
+  (triángulo con !), Crítico `#f87171` (octágono con ×); contraste ≥ 4,5:1. Se muestra en una
+  tarjeta grande con medidor tipo termostato (anillo neón con perilla, decorativo).
+- Métricas CO, HC y Lambda en tarjetas con ícono neón y el límite/referencia visible.
+  Recomendación en tarjeta con ícono circular hundido. Sin emoji en la interfaz.
+- Gráficas plotly con fondo transparente y línea neón; límites CO/HC en rojo; la etiqueta
+  "Lambda = 1 (ideal)" va fuera del área de datos (arriba a la derecha).
+- Capturas: `reports/figures/oe4_dashboard_escritorio.png` (1280 px) y
+  `oe4_dashboard_movil_formulario.png` (390 px), generadas con Playwright. Verificado en los
+  3 estados (registros 1, 46 y 227 de la secuencia) en escritorio y celular.
+
 ## Reglas de etiquetado (3 estados de salud)
 - **Óptimo:** clase 0 y emisiones dentro del límite.
 - **Alerta:** clase 1, 2 o 3 y emisiones dentro del límite; **también** clase 0 con CO o HC
