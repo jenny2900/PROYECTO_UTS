@@ -450,9 +450,12 @@ with pestana_monitoreo:
                           annotation_text=f"Límite {lim['hc_ppm']} ppm", annotation_position="top left",
                           annotation_font_color="#f87171")
         if variable == "Lambda":
-            fig.add_hline(y=1.0, line_dash="dot", line_color=GRIS,
-                          annotation_text="Lambda = 1 (ideal)",
-                          annotation_position="bottom left", annotation_font_color=GRIS)
+            fig.add_hline(y=1.0, line_dash="dot", line_color=GRIS)
+            # Lambda oscila alrededor de 1: la etiqueta va fuera del área de datos (arriba a la
+            # derecha, a la altura del título) para que nunca se superponga con la línea
+            fig.add_annotation(xref="paper", yref="paper", x=1, y=1.0, xanchor="right",
+                               yanchor="bottom", xshift=-14, yshift=8, text="┈ Lambda = 1 (ideal)",
+                               showarrow=False, font=dict(color=GRIS, size=12))
         estilo_figura(fig, ETIQUETAS[variable], 260)
         fig.update_layout(showlegend=False)
         st.plotly_chart(fig, use_container_width=True)
