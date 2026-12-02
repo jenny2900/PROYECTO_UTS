@@ -11,6 +11,5 @@ __pycache__/
 Thumbs.db
 .vscode/
 
-# Datos procesados grandes (se regeneran con scripts/preparar_datos.py)
-data/processed/*.csv
-!data/processed/.gitkeep
+# Versiones balanceadas de referencia (se regeneran con scripts/preparar_datos.py)
+data/processed/entrenamiento_smote*.csv
